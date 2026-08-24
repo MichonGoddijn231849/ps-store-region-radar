@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PS Store Region Radar</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="app">
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">PlayStation Store</p>
+            <h1>Region Radar</h1>
+          </div>
+          <div class="rate-pill" id="ratePill">Live EUR conversion</div>
+        </header>
+
+        <section class="search-strip" aria-label="Game search">
+          <form id="searchForm" class="search-form">
+            <label class="field grow">
+              <span>Game</span>
+              <input id="queryInput" name="q" type="search" value="https://store.playstation.com/nl-nl/concept/10010877" autocomplete="off" placeholder="Search, product URL, or concept URL">
+            </label>
+            <label class="field compact">
+              <span>Search store</span>
+              <select id="localeSelect" name="locale">
+                <option value="nl|nl">Netherlands</option>
+                <option value="gb|en">United Kingdom</option>
+                <option value="us|en">United States</option>
+                <option value="jp|ja">Japan</option>
+              </select>
+            </label>
+            <button class="primary" type="submit">Search</button>
+          </form>
+        </section>
+
+        <section class="selected-game" id="selectedGame">
+          <div class="cover-slot"></div>
+          <div>
+            <p class="muted">Select a search result to compare every storefront.</p>
+            <h2>No game selected</h2>
+          </div>
+        </section>
+
+        <section class="results-layout">
+          <aside class="search-results">
+            <div class="section-title">
+              <h2>Results</h2>
+              <span id="searchCount">0</span>
+            </div>
+            <div id="gameResults" class="game-list"></div>
+          </aside>
+
+          <section class="price-panel">
+            <div class="section-title">
+              <h2>Regional prices</h2>
+              <span id="regionCount">Waiting</span>
+            </div>
+            <div class="summary" id="summary">
+              <div>
+                <span>Cheapest</span>
+                <strong>--</strong>
+              </div>
+              <div>
+                <span>Priced stores</span>
+                <strong>--</strong>
+              </div>
+              <div>
+                <span>Updated</span>
+                <strong>--</strong>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Rank</th>
+                    <th>Storefront</th>
+                    <th>Local price</th>
+                    <th>EUR</th>
+                    <th>Match</th>
+                  </tr>
+                </thead>
+                <tbody id="priceRows">
+                  <tr>
+                    <td colspan="5" class="empty">Run a search, pick a result, and the comparison will fill in here.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+      </section>
+    </main>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
